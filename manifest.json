@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "AI对话同步器",
+  "version": "1.0.0",
+  "description": "自动同步DeepSeek和豆包的对话到Obsidian知识库",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://chat.deepseek.com/*",
+    "*://www.doubao.com/*",
+    "*://tiebox.doubao.com/*",
+    "http://localhost:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.deepseek.com/*",
+        "*://www.doubao.com/*",
+        "*://tiebox.doubao.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
